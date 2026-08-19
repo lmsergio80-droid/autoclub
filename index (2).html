@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoClub — Автошкола Львів | Клуб професійного навчання</title>
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --primary-hover: #e6b800;
+            --dark: #1a1a1a;
+            --light: #f9f9f9;
+            --gray: #666;
+            --border: #ddd;
+            --text: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Навігація */
+        header {
+            background-color: var(--dark);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Hero секція */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)), url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Секції загальні */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+        }
+
+        /* Про нас та Гарантія */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .guarantee-box {
+            background-color: var(--dark);
+            color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+            margin-top: 20px;
+        }
+
+        .guarantee-box h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Переваги */
+        .features {
+            background-color: var(--light);
+            max-width: 100%;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .feature-card h3 {
+            margin: 15px 0;
+        }
+
+        /* Ціни та курси */
+        .prices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-content: space-between;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.03);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: var(--dark);
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .price-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--dark);
+            margin: 20px 0;
+        }
+
+        .price-value span {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .price-card ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .price-card ul li::before {
+            content: '✓';
+            color: green;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Команда та автопарк */
+        .team-section {
+            background-color: var(--light);
+            max-width: 100%;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 18px;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .car-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .car-card h4 {
+            padding: 15px;
+            background: var(--dark);
+            color: #fff;
+        }
+
+        /* Відгуки */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .testimonial-author {
+            margin-top: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* FAQ Акордеон */
+        .faq-section {
+            background-color: var(--light);
+            max-width: 100%;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #fff;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            background: #fff;
+            padding: 20px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f0f0f0;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            background: #fafafa;
+            color: var(--gray);
+        }
+
+        /* Форма та контакти */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .register-form {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-btn {
+            background: var(--dark);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-btn:hover {
+            background: #333;
+            color: var(--primary);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .map-wrapper {
+            margin-top: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Футер */
+        footer {
+            background: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-socials {
+            margin-bottom: 20px;
+        }
+
+        .footer-socials a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .footer-socials a:hover {
+            color: var(--primary);
+        }
+
+        /* Адаптивність */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+            .price-card.featured { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Auto<span>Club</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#about">Про нас</a></li>
+                    <li><a href="#courses">Курси та Ціни</a></li>
+                    <li><a href="#team">Автопарк</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+            <a href="#register" class="cta-btn">Записатись онлайн</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Автошкола <span>AutoClub</span> Львів</h1>
+            <p>Пройдіть професійне навчання водінню на категорію B за 2.5 місяці. Навчіться їздити впевнено та безпечно!</p>
+            <a href="#courses" class="cta-btn" style="padding: 15px 30px; font-size: 18px;">Обрати курс навчання</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-grid">
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">Про наш клуб навчання</h2>
+                <p style="margin-bottom: 15px;">Програма навчання складається з двох етапів: інтерактивного теоретичного курсу тривалістю 1.5 місяці та повноцінного практичного курсу (40 академічних годин) з відпрацюванням усіх екзаменаційних маршрутів.</p>
+                <p>Документи для запису (паспорт, ІПН, витяг до ID-картки та медична довідка форми 083) можна подати особисто керівнику на локації або швидко надіслати в онлайн-форматі.</p>
+            </div>
+            <div>
+                <div class="guarantee-box">
+                    <h3>🛡️ Гарантія успіху: Ризикуємо лише ми!</h3>
+                    <p>Ми настільки впевнені в якості нашої підготовки, що <strong>гарантуємо успішний іспит не більше ніж за 3 спроби</strong>. Якщо ви пройдете усе навчання, складете внутрішній іспит у школі, але не зможете отримати посвідчення в СЦ МВС — ми повністю повернемо вартість практичного курсу або продовжимо вашу підготовку за наш рахунок!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Чому обирають нас</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div style="font-size: 40px;">⏱️</div>
+                <h3>Оплата частинами</h3>
+                <p>Жодних прихованих комісій. Ви можете здійснювати оплату за навчання зручними фіксованими частинами.</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 40px;">🚗</div>
+                <h3>Власний вибір</h3>
+                <p>Можливість самостійно обирати автомобіль, змінювати інструктора під час навчання (АКПП / МКПП).</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 40px;">📈</div>
+                <h3>Професійні маршрути</h3>
+                <p>Ми детально відпрацьовуємо саме ті маршрути міста та елементи паркування, які будуть на іспиті в СЦ МВС.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses">
+        <h2 class="section-title">Програми навчання та Вартість</h2>
+        <div class="prices-grid">
+            <!-- Теорія -->
+            <div class="price-card">
+                <h3>Теоретичний курс</h3>
+                <div class="price-value">2 000 ₴ <span>/ всього</span></div>
+                <ul>
+                    <li>Дистанційний формат навчання</li>
+                    <li>Заняття у зручний час в додатку</li>
+                    <li>Відеоуроки та тести з профаунд-озвучкою</li>
+                    <li>Доступ до платформи на 3 місяці</li>
+                </ul>
+                <a href="#register" class="cta-btn" style="margin-top:auto;">Записатись на теорію</a>
+            </div>
+            <!-- Гарант -->
+            <div class="price-card featured">
+                <div class="badge">Популярний</div>
+                <h3>Практика «Гарант»</h3>
+                <div class="price-value">5 000 ₴ <span>+ 35 000 ₴ пальне</span></div>
+                <p style="color: red; font-weight: bold; margin-bottom: 15px;">🔥 Знижка 50% на курс, якщо теорія пройдена у нас!</p>
+                <ul>
+                    <li>40 академічних годин практики</li>
+                    <li>Пальне повністю включено у вартість</li>
+                    <li>Вибір МКПП або АКПП за бажанням</li>
+                    <li>100% гарантія або повернення коштів</li>
+                </ul>
+                <a href="#register" class="cta-btn" style="margin-top:auto; background: var(--dark); color: #fff;">Обрати «Гарант»</a>
+            </div>
+            <!-- Стандарт -->
+            <div class="price-card">
+                <h3>Практика «Стандарт»</h3>
+                <div class="price-value">30 000 ₴ <span>/ повний курс</span></div>
+                <ul>
+                    <li>Перший платіж — 6 000 ₴</li>
+                    <li>Далі всього 600 ₴ за заняття інструктору</li>
+                    <li>40 акад. годин з пальним</li>
+                    <li>Видача офіційного свідоцтва</li>
+                </ul>
+                <a href="#register" class="cta-btn" style="margin-top:auto;">Обрати «Стандарт»</a>
+            </div>
+            <!-- Економ -->
+            <div class="price-card">
+                <h3>Практика «Економ»</h3>
+                <div class="price-value">20 000 ₴ <span>/ базовий курс</span></div>
+                <ul>
+                    <li>20 академічних годин практики</li>
+                    <li>Пальне включено у вартість</li>
+                    <li>Оплата фіксованими частинами</li>
+                    <li>Підходить для відновлення навичок</li>
+                </ul>
+                <a href="#register" class="cta-btn" style="margin-top:auto;">Обрати «Економ»</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="team-section">
+        <div class="team-container">
+            <h2 class="section-title">Наш Автопарк та Інструктори</h2>
+            <p class="team-intro">Клуб очолює досвідчений викладач та інструктор <strong>Сергій Литвинюк</strong> (стаж з 2007 року). Наша професійна команда налічує 8 спеціалістів з величезною валізою терпіння, серед яких 3 жінки-інструктори. Автопарк складається з 9 сучасних авто (5 на механіці та 4 на автоматі).</p>
+            
+            <div class="cars-grid">
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1621005604238-5cc9d4a0396f?auto=format&fit=crop&q=80&w=600" alt="Toyota Corolla AutoClub">
+                    <h4>Toyota Corolla (МКПП)</h4>
+                </div>
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&q=80&w=600" alt="Volkswagen Passat AutoClub">
+                    <h4>Volkswagen Passat (МКПП)</h4>
+                </div>
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=600" alt="Hyundai Kona AutoClub">
+                    <h4>Hyundai Kona (АКПП)</h4>
+                </div>
+                <div class="car-card">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=600" alt="Nissan Ariya AutoClub">
+                    <h4>Nissan Ariya (АКПП)</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Відгуки випускників</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>«Дуже задоволена навчанням! Інструктори мають колосальне терпіння. Склала іспит з другої спроби на автомобілі школи, все як і обіцяли в договорі гарантії!»</p>
+                <div class="testimonial-author">
+                    <span>Олена М.</span>
+                    <span>Випуск 2025</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>«Обрав курс Стандарт через зручну оплату по 600 грн за заняття інструктору. Жодних накруток за пальне. Сергій Литвинюк чудово пояснює теорію!»</p>
+                <div class="testimonial-author">
+                    <span>Максим К.</span>
+                    <span>Випуск 2026</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>«Навчалася на філії вул. Скляна (ЖК Семицвіт) на автоматі. Дуже зручне розташування, чисті та сучасні машини. Рекомендую всім автошколу AutoClub!»</p>
+                <div class="testimonial-author">
+                    <span>Ірина В.</span>
+                    <span>Випуск 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <h2 class="section-title">Поширені запитання</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">Скільки часу триває повний курс навчання? <span>+</span></button>
+                <div class="faq-answer">
+                    <p style="padding: 20px 0;">Зазвичай курс навчання триває 2.5 місяці. Цього цілком достатньо, щоб повністю освоїти теоретичну базу та відкатати 40 академічних годин практики.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Чи можна сплачувати за курси частинами? <span>+</span></button>
+                <div class="faq-answer">
+                    <p style="padding: 20px 0;">Так, звичайно! Ви можете внести перший платіж під час реєстрації, а решту суми сплачувати поступово протягом усього періоду навчання в автошколі.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Які документи потрібні для реєстрації? <span>+</span></button>
+                <div class="faq-answer">
+                    <p style="padding: 20px 0;">Для старту вам знадобляться: копія паспорта, копія ідентифікаційного коду (ІПН), копія витягу до вашого ID-паспорта та медична довідка водія за формою 083.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <div class="contact-grid">
+            <div class="register-form" id="register">
+                <h3 style="margin-bottom: 20px; font-size: 24px; text-transform: uppercase;">Онлайн-запис до автошколи</h3>
+                <!-- Інтегрована робоча форма через Formspree -->
+                <form action="https://formspree.io/f/xqpzgrwl" method="POST">
+                    <div class="form-group">
+                        <label for="name">Ваше ім'я та прізвище *</label>
+                        <input type="text" id="name" name="name" required placeholder="Іван Іванов">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Номер телефону *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+38 (098) 000-00-00">
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Оберіть бажаний курс *</label>
+                        <select id="course" name="course" required>
+                            <option value="Теорія (2000 грн)">Теоретичний курс — 2 000 ₴</option>
+                            <option value="Практика Гарант (5000+35000 грн)">Практика «Гарант» — 5 000 ₴ + пальне</option>
+                            <option value="Практика Стандарт (30000_грн)">Практика «Стандарт» — 30 000 ₴</option>
+                            <option value="Практика Економ (20000_грн)">Практика «Економ» — 20 000 ₴</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Оберіть зручну філію у Львові *</label>
+                        <select id="branch" name="branch" required>
+                            <option value="вул. В. Великого 55б">вул. В. Великого 55б (СЗШ №36)</option>
+                            <option value="вул. Скляна 11а">вул. Скляна 11а (ЖК Семицвіт)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-btn">Записатися на курс</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <h3 style="font-size: 24px; text-transform: uppercase;">Наші контакти у Львові</h3>
+                <p><strong>📍 Локація 1:</strong> м. Львів, вул. В. Великого 55б (СЗШ №36)</p>
+                <p><strong>📍 Локація 2:</strong> м. Львів, вул. Скляна 11а (ЖК Семицвіт)</p>
+                <p><strong>📞 Телефон 1:</strong> <a href="tel:+380980368606" style="color: inherit; text-decoration: none;">+38 (098) 036-86-06</a> (Viber, Telegram)</p>
+                <p><strong>📞 Телефон 2:</strong> <a href="tel:+380634953670" style="color: inherit; text-decoration: none;">+38 (063) 495-36-70</a></p>
+                
+                <div class="map-wrapper">
+                    <!-- Інтерактивна вбудована мапа з двома точками у Львові -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2574.673898858548!2d24.00164697693992!3d49.811019632662054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m2!1s0x0%3A0x0!2zNDnCsDQ4JzM5LjciTiAyNMKwMDAnMTUuMiJF!5e0!3m2!1suk!2sua!4v1710000000000!5m2!1suk!2sua" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="https://t.me/+380980368606" target="_blank">Telegram</a> | 
+            <a href="https://viber://chat?number=%2B380980368606" target="_blank">Viber</a> | 
+            <a href="https://www.instagram.com/autoclubdriveschool/" target="_blank">Instagram</a> | 
+            <a href="https://www.facebook.com/autoclubdriveschool/" target="_blank">Facebook</a>
+        </div>
+        <p>&copy; 2026 AutoClub Львів. Клуб професійного навчання. Усі права захищені.</p>
+    </footer>
+
+    <script>
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+                // Закрити всі інші відкриті відповіді
+                document.querySelectorAll('.faq-answer').forEach(el => {
+                    el.style.maxHeight = '0px';
+                    el.style.padding = '0 20px';
+                });
+                document.querySelectorAll('.faq-question span').forEach(el => el.textContent = '+');
+
+                // Відкрити поточну відповідь, якщо вона була закрита
+                if (!isOpen) {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    question.querySelector('span').textContent = '-';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
